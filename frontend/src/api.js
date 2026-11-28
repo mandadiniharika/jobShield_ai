@@ -1,6 +1,8 @@
 import axios from 'axios';
-const apiClient = axios.create({ baseURL: import.meta.env.VITE_API_URL || 'http://localhost:5000/api', headers:{'Content-Type':'application/json'}, timeout:45000, withCredentials:true });
-export const checkHealth=async()=> (await apiClient.get('/health')).data;
+const apiClient = axios.create({
+    baseURL: import.meta.env.VITE_API_URL || 'http://localhost:5000/api',
+    withCredentials: true
+});
 export const getSampleCases=async()=> (await apiClient.get('/samples')).data;
 export const analyzeOpportunity=async(payload)=> (await apiClient.post('/analyze',payload)).data;
 export const getMe=async()=> (await apiClient.get('/auth/me')).data;
