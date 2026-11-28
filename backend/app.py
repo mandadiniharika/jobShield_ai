@@ -94,3 +94,5 @@ def health():
     return jsonify({'status':'ok','service':'JobShield AI Backend','ml_model_available':model_available})
 
 @app.get('/samples')
+def samples():
+    return jsonify(SAMPLE_CASES)
